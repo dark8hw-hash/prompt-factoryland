@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Factory — Landing</title>
+  <meta
+    name="description"
+    content="Prompt Factory — algorithm-based prompt optimizer with specialized modes for learning, explanation, coding, marketing, and creation."
+  />
+  <link rel="icon" type="image/svg+xml" href="gear.svg" />
+  <style>
+    :root {
+      --bg-1: #0b0b0d;
+      --bg-2: #070708;
+      --panel: rgba(20, 20, 24, 0.88);
+      --panel-2: rgba(31, 31, 37, 0.92);
+      --panel-3: #2a2a31;
+      --text: #f4f4f6;
+      --muted: #b8bcc7;
+      --accent: #ff9740;
+      --accent-2: #ffba72;
+      --accent-3: rgba(255, 151, 64, 0.18);
+      --line: rgba(255, 255, 255, 0.08);
+      --shadow: rgba(0, 0, 0, 0.35);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 151, 64, 0.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(255, 186, 114, 0.08), transparent 24%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      color: var(--text);
+    }
+
+    body {
+      padding: 28px 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1040px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+    }
+
+    .logo-shell {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 186, 114, 0.18), rgba(255, 151, 64, 0.08));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+    }
+
+    .logo-gear {
+      position: absolute;
+      fill: var(--accent);
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.18));
+    }
+
+    .logo-gear.big {
+      width: 38px;
+      height: 38px;
+      top: 10px;
+      left: 9px;
+    }
+
+    .logo-gear.small {
+      width: 22px;
+      height: 22px;
+      right: 7px;
+      bottom: 7px;
+    }
+
+    .brand-text {
+      position: relative;
+    }
+
+    .brand-text::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 260px;
+      height: 68px;
+      background: radial-gradient(circle, rgba(255, 151, 64, 0.18), transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(10px);
+    }
+
+    .brand-text h1,
+    .brand-text p {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-text p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .shell {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 40px var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .headline {
+      margin: 0 0 14px;
+      font-size: clamp(2.2rem, 4vw, 4.2rem);
+      line-height: 0.96;
+      font-weight: 950;
+      letter-spacing: -0.04em;
+      max-width: 620px;
+    }
+
+    .headline .accent {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1.02rem;
+      max-width: 620px;
+    }
+
+    .lead strong {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 850;
+      letter-spacing: -0.01em;
+      border: 1px solid var(--line);
+      transition: 0.2s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .btn.primary {
+      background: linear-gradient(180deg, var(--accent-2), var(--accent));
+      color: #171717;
+      border: none;
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    .mini-grid {
+      display: grid;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .mini-card {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .mini-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .mini-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.96rem;
+    }
+
+    .section {
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1.18rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .feature {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .feature h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+
+    .bottom-box {
+      padding: 24px;
+      text-align: center;
+    }
+
+    .bottom-box p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-main {
+        grid-template-columns: 1fr;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cta-row {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .headline {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="hero-top">
+      <div class="brand">
+        <div class="logo-shell" aria-hidden="true">
+          <svg class="logo-gear big" viewBox="0 0 100 100">
+            <path d="M57 4l3 10a36 36 0 0 1 8 3l9-5 7 7-5 9a36 36 0 0 1 3 8l10 3v10l-10 3a36 36 0 0 1-3 8l5 9-7 7-9-5a36 36 0 0 1-8 3l-3 10H47l-3-10a36 36 0 0 1-8-3l-9 5-7-7 5-9a36 36 0 0 1-3-8L12 49V39l10-3a36 36 0 0 1 3-8l-5-9 7-7 9 5a36 36 0 0 1 8-3l3-10h10zM50 35a15 15 0 1 0 0 30 15 15 0 0 0 0-30z"/>
+          </svg>
+          <svg class="logo-gear small" viewBox="0 0 100 100">
+            <path d="M57 4l3 10a36 36 0 0 1 8 3l9-5 7 7-5 9a36 36 0 0 1 3 8l10 3v10l-10 3a36 36 0 0 1-3 8l5 9-7 7-9-5a36 36 0 0 1-8 3l-3 10H47l-3-10a36 36 0 0 1-8-3l-9 5-7-7 5-9a36 36 0 0 1-3-8L12 49V39l10-3a36 36 0 0 1 3-8l-5-9 7-7 9 5a36 36 0 0 1 8-3l3-10h10zM50 35a15 15 0 1 0 0 30 15 15 0 0 0 0-30z"/>
+          </svg>
+        </div>
+
+        <div class="brand-text">
+          <h1>Prompt Factory</h1>
+          <p>Algorithm-based prompt optimizer</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-main shell">
+      <div>
+        <div class="tag">No AI model inside • Rule-based logic</div>
+
+        <h2 class="headline">
+          Build better prompts with a
+          <span class="accent">clean, practical workflow</span>
+        </h2>
+
+        <p class="lead">
+          <strong>EN:</strong> Prompt Factory is an algorithm-based prompt optimizer that helps users improve prompts for learning, explanations, creation, coding, and marketing.
+        </p>
+
+        <p class="lead">
+          <strong>RU:</strong> Prompt Factory — это алгоритмический оптимайзер промтов, который помогает улучшать запросы для обучения, объяснений, создания, кодинга и маркетинга.
+        </p>
+
+        <div class="cta-row">
+          <a
+            class="btn primary"
+            href="https://dark8hw-hash.github.io/prompt-factory/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Prompt Factory
+          </a>
+
+          <a
+            class="btn secondary"
+            href="https://t.me/darkich4"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Suggestions / Tech Support
+          </a>
+        </div>
+      </div>
+
+      <div class="mini-grid">
+        <div class="mini-card">
+          <h3>Learning & Explain</h3>
+          <p>Turn weak study prompts into clearer, structured requests with better goals, audience, and scope.</p>
+        </div>
+
+        <div class="mini-card">
+          <h3>Coding Pro</h3>
+          <p>Improve technical prompts for Python, Java, C#, and Web with stronger requirements and cleaner implementation focus.</p>
+        </div>
+
+        <div class="mini-card">
+          <h3>Marketing Pro</h3>
+          <p>Generate stronger prompts for ads, social media, SEO, listings, landing pages, and market-specific campaigns.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <h3 class="section-title">What it does</h3>
+
+      <div class="features">
+        <div class="feature">
+          <h4>Prompt Analysis</h4>
+          <p>Detects language, intent, topic, audience, time constraints, and use case to shape a better prompt.</p>
+        </div>
+
+        <div class="feature">
+          <h4>Hybrid Rewrite Engine</h4>
+          <p>Uses rule-based logic and domain templates to transform rough prompts into stronger, AI-ready requests.</p>
+        </div>
+
+        <div class="feature">
+          <h4>Practical Output</h4>
+          <p>Includes score, tips, explanation, history, and fast use with ChatGPT or Gemini.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-box shell">
+      <p>
+        Prompt Factory is built for practical use, fast iteration, and stronger prompts without unnecessary complexity.
+      </p>
+
+      <div class="cta-row" style="justify-content:center;">
+        <a
+          class="btn primary"
+          href="https://dark8hw-hash.github.io/prompt-factory/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Try Prompt Factory
+        </a>
+
+        <a
+          class="btn secondary"
+          href="https://t.me/darkich4"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Contact / Support
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
